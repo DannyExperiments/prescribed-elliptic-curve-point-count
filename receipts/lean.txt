@@ -1,0 +1,9 @@
+Lean (version 4.30.0, x86_64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+Build completed successfully (5 jobs).
+'PointCount.uniqueness' depends on axioms: [propext, Quot.sound]
+'PointCount.firstTrace' does not depend on any axioms
+'PointCount.secondTrace' does not depend on any axioms
+'PointCount.firstCount' depends on axioms: [propext, Quot.sound]
+'PointCount.secondCount' depends on axioms: [propext, Quot.sound]
+'PointCount.lucasChecks' does not depend on any axioms
+'PointCount.factors' does not depend on any axioms

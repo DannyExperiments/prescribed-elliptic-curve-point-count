@@ -6,3 +6,5 @@ authors:
   - name: DannyExperiments
 repository-code: "https://github.com/DannyExperiments/prescribed-elliptic-curve-point-count"
 abstract: "A fixed-cardinality search and two checkable examples over 81-bit prime fields."
+version: "1.0.0"
+doi: "10.5281/zenodo.25110507"

@@ -1,0 +1,12 @@
+{
+  "title": "A torsion sieve for elliptic curves with a prescribed point count",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "doi": "10.5281/zenodo.25110507",
+  "creators": [{"name": "DannyExperiments"}],
+  "description": "A character sieve and exponent search for the fixed-cardinality option of the FrontierMath prescribed point-count problem. The same solver found two examples over different 81-bit prime fields with one prescribed order. The archive includes a paper, explicit point-order certificates, a timed replay harness, a partial Lean verification and the original local transcripts. Human review and official benchmark evaluation are outstanding.",
+  "keywords": ["elliptic curves", "prescribed cardinality", "rational torsion", "finite fields", "FrontierMath", "Lean"],
+  "access_right": "closed",
+  "license": "other-closed",
+  "notes": "Private review copy. The DOI is reserved. DannyExperiments directed the investigation and OpenAI Codex developed the search, proof materials and manuscript. No publication or repository-wide reuse license is implied."
+}

@@ -18,6 +18,7 @@ pdfauthor={},pdfsubject={Two 81-bit examples with independently checkable order 
 \raggedbottom
 \title[A torsion sieve for prescribed point counts]{A torsion sieve for elliptic curves\\with a prescribed point count}
 \date{December 12, 2026}
+\thanks{Reserved DOI \href{https://doi.org/10.5281/zenodo.25110507}{\texttt{10.5281/zenodo.25110507}}. Private manuscript for review.}
 \keywords{elliptic curves, prescribed cardinality, rational torsion, character sieve}
 \begin{document}
 \begin{abstract}
@@ -115,6 +116,9 @@ Modulo any prime divisor of $s$, the order of $g$ is therefore $s-1$, forcing th
  p_2-1&=2^2\cdot3\cdot229\cdot525193\cdot863618457101503.
 \end{align*}
 The files \file{verification/first.py} and \file{verification/second.py} check these certificates and the doublings using only integer arithmetic.
+
+\paragraph{Scope of the Lean check.}
+Lean 4.30.0 verifies the modular arithmetic of the prime certificates, the projective doubling traces and the uniqueness implication in Lemma~\ref{hasse}. The formal count statements assume the interval and divisibility hypotheses. The primality argument, the connection to the group law and the use of Hasse's theorem are given here.
 \newpage
 \section{A family with visible torsion}
 

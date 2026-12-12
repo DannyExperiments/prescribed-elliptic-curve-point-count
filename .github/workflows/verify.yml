@@ -1,0 +1,21 @@
+name: Repository verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certificates:
+    name: Verify both counts and the sieve illustration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: sh verification/check.sh
+      - name: Compile the embedded kernel
+        run: |
+          python3 -c 'import solve; print(solve.CPP)' > "$RUNNER_TEMP/search.cpp"
+          g++ -std=c++17 -O3 -fopenmp -march=native "$RUNNER_TEMP/search.cpp" -o "$RUNNER_TEMP/search"

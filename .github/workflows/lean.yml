@@ -1,0 +1,24 @@
+name: Partial Lean verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    name: Check modular traces and Hasse uniqueness
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.30.0/lean-4.30.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "4dad74141c2c119ca1aa626656be83b8e14238afba97271fd7bf1eb3f081b319  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.30.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Build and replay both modules
+        run: sh formalization/verify.sh

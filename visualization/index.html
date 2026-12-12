@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The torsion sieve · Field 01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102b42;background:#f9f8f3;font:16px/1.48 system-ui,sans-serif}
+main{width:min(1130px,94%);margin:4vh auto;padding:12px}
+header,footer,.buttons,li button{display:flex;gap:1em;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid #adbfba;padding-bottom:19px}h1{font:normal clamp(32px,4vw,54px) Georgia,serif;margin:8px 0 0}
+header small,summary{color:#006e68;font-weight:700;letter-spacing:.08em}summary{cursor:pointer;font-size:14px}
+section{display:grid;grid-template-columns:4fr 6fr;gap:4%;margin:20px 0;align-items:center}
+ol{list-style:none;padding:0;margin:0}button,input{cursor:pointer;font:inherit;accent-color:#006e68}
+button{color:inherit;background:transparent;border:1px solid #a8bdb7;border-radius:6px;padding:7px 14px}
+button:focus-visible,canvas:focus-visible{outline:3px solid #c4542a}button:hover{background:#e6eeeb}
+li button{width:100%;text-align:left;border:none;padding:10px 9px 10px 12px;line-height:1.4}
+li button small{font:13px monospace;color:#497172}li button b{flex:1;font-weight:500}li button span{font:16px monospace}
+li button[aria-pressed=true]{background:#dceee8;color:#006e68}li button[aria-pressed=true] b{font-weight:720}
+li:last-child button[aria-pressed=true]{color:#bc4718;background:#f9e7d9}
+figure{margin:0;min-width:0;text-align:center}canvas{display:block;touch-action:none;cursor:grab;width:100%;height:clamp(360px,50vh,540px)}
+canvas:active{cursor:grabbing}figcaption,footer{font-size:13px;color:#4c6575}input{width:100%;margin:22px 0 0}
+#detail{min-height:94px;margin-top:12px}footer{flex-wrap:wrap;border-top:1px solid #adbfba;padding:18px 0}code{overflow-wrap:anywhere}
+@media(max-width:720px){section{display:flex;gap:0;flex-direction:column-reverse}figure{width:100%}canvas{height:300px}header{flex-wrap:wrap}.buttons{gap:8px}li button{padding:6px}#detail{min-height:0}}
+</style>
+<main>
+<header><div><small>ELLIPTIC CURVES &nbsp; / &nbsp; FIELD 01</small><h1>The torsion sieve</h1></div>
+<div class="buttons"><button id="play">Play steps</button><button id="rotate">Pause rotation</button></div></header>
+<section>
+<div>
+<ol aria-label="Selection stages" id="stages"></ol>
+<input aria-label="Selection stage" type="range" id="step" min="0" max="6" value="0">
+<p id="detail" aria-live="polite"></p>
+</div>
+<figure><canvas id="cube" tabindex="0" aria-label="Rotating grid of 4096 candidate numerators. Drag to rotate or use arrow keys."></canvas>
+<figcaption>Drag the grid to turn it. Choose a row to change the filter.</figcaption></figure>
+</section>
+<footer><div>Prime <code>1246400380199855369364361</code></div><div>Target <code>1246400380200370128814080</code></div></footer>
+<details><summary>How to read the grid</summary>
+<p>Each dot represents a fraction <i>w = i / 28,008,291</i> in the first field. A dot at integer coordinates (x, y, z), each from 0 to 15, has numerator <i>i = 2,227,065 + x + 16y + 256z</i>. Position encodes only the numerator. The window was chosen around the known hit to illustrate the tests. Its hit rate does not estimate the success probability of the complete algorithm.</p>
+<p>Rows show cumulative counts. The search combines several character tests in one pass. This figure separates them and directly checks the surviving curves. The underlying table is reproducible with <code>python3 visualization/window.py</code>. The explorer uses no network connection.</p>
+</details>
+</main>
+<script>
+"use strict";
+const data = Array.from("0030000010100010000020100030100010010000000023102000121000000010000000401032000000011001000000100000022200000200010000000000000000000000200200001002000030520100210000002000012121000200000000000100000000001000000232000010100000003000000200101000333022200112032000020002011200022000000132200200023200000121000312000010000200001000400100000010200000020000002010020030100010000000001000000030220000020000000003300005030200020002200000002200100002500000000000000020200202000000010301100002020321000200100012000020000000000000000110000000000000000003010210100110100002002100202000001003030002010000020020020000000100000010101021000100101302002030230001300020002120000300211000000000003000010020100200100001000010000000000000020001000002300111201020000000100020000030001002120002100000001002011101000010000200010000000011101000000000030000020300010001000010000000000100010210130001002000000010000020120200000020005000000202000010300000000010010000010021000000000300110000001000300000000000000100000021000040000000000000000100010100010000211200001221010012220022002000000200010000000001010200211010000000111000002411000000000020000000000002200005000000002000000003100010000010000001000000000020020002102000000001010030110000200000010100002010001000000000000000000002000000000002020111002020010100010002020010200110202000200010000030000100000002000210000000030000000000012200021010100000000000000000000100001100000003002000100000000001012000000100002010010100000000200022000020000101000000000000020101001000100000202000122000010010200002200000102000102030200010000000000000000211000010002000310000222001211000200000000002000000020000100200300000100000100001000120000003002001000011000012100000000123000000200030102000000000010011111000000022000000000001000100010000000000000010000110000000003000000203000102000200000000100100000010000100100000130101000000100100001000010002012100003000010000000000110010002000000010000010003312110100100000100011002000000000001000003000200000010010500100103000003011100300000000000000000001010000000102000000001010100222000001001200000001000000000000210010021200000100000020001000000000000100000000302002000201020100020001000012010010000000000000210000000012036020000000003000001000200002002000100010000002000000000020002000110101000100000010000000010000000400000002000000010000000000001110000000020000000000001100000000000200000000010000001000000001000000020110322001000000000500020000000100200100000010002301000122000201002200004000001020000021020000100023000300100010000102220000030000010011040001011010012000000201031010000000000320300102002001000005001100100000200000000000000010000000010213000000000000000000200100000000100002000100021120000000001000003013000001010001210030022020030031001001000000000000001101100011000010100002201200110003003100000200002300000100100130000000000000020000020200001100000000020020020001100000210200003000140010000100030020020011030000100022000022430000001000000011000122000020010000202003000000100300000001100100000020200002100002200002100001000000100000021000000121200020000000030001002000020002000210000200000200200021000120000323020030020000000000002000100000101001000100000000000000020301000000020103210201020001000000110010101002000002100000000000000310020010100001000200000010000001000000200000002100000100010200200020300100021000000001030000100020020000200100000000000002332200000000011000100010200000000021010000000010011000000000000301010120002120510100000130010001200100020020000000000000200100000001002203000010020003202100000001002000012010202010200020000300200000010000000010000013001000000020020000000000000001000100032000110020020000020000201000030003000200000000010100013000000010320320000000100000000000001010000220000000000000100000300000000100000000000002030100000003030220020020010200000000011013330003300001130010011300103030000000012000010020010300000000202200002000003000001010002000000200040020000000000000001000200220100100010000021200002100200111000000032200032000102102000021000000030202101100200203030110100000000001200000013300200020012102020010000100002000000010000000020000000000010021000000110000200000",Number);
+const labels=["Numerators","Rational halves of (0, 0)","Full 4-torsion","Full 3-torsion","Line filters","Testing point","Certified count"];
+const notes=[
+"Begin with 4,096 consecutive numerators in a window centered on the recorded hit.",
+"Two square tests guarantee all four rational halves of the point (0, 0). This also gives full 2-torsion.",
+"A fourth-power test on the discriminant gives full 4-torsion in this field.",
+"The cubic condition gives full 3-torsion. Every surviving curve has order divisible by 144.",
+"Keep square w and cubic-residue w(1 − w²). These selective filters can discard valid answers.",
+"The test 4w² + 5 square supplies the testing point above X = w⁴.",
+"At i = 2,229,249 the odd multiple of the testing point has order 2⁵⁹. Only one multiple of 2⁵⁹ fits inside the Hasse interval."];
+const byId=x=>document.getElementById(x);
+const canvas=byId("cube"),ctx=canvas.getContext("2d"),range=byId("step");
+const buttons=labels.map((label,k)=>{
+ const li=document.createElement("li"),btn=document.createElement("button");
+ btn.innerHTML="<small>0"+(k+1)+"</small><b>"+label+"</b><span>"+data.filter(d=>d>=k).length.toLocaleString("en-US")+"</span>";
+ btn.onclick=()=>{stop();show(k)};li.append(btn);byId("stages").append(li);return btn;
+});
+let current=0,theta=.62,phi=.29,rotating=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+let timer=null,drag=null,last=0,dirty=true,points=[];
+function show(k){
+ current=k;range.value=k;byId("detail").textContent=notes[k];
+ buttons.forEach((b,n)=>b.setAttribute("aria-pressed",String(k===n)));
+ points=[];data.forEach((d,i)=>{if(d>=k)points.push([(i&15)-7.5,((i>>4)&15)-7.5,(i>>8)-7.5])});dirty=true;
+}
+function stop(){clearInterval(timer);timer=null;byId("play").textContent="Play steps"}
+function toggle(r){rotating=r;byId("rotate").textContent=r?"Pause rotation":"Rotate"}
+range.oninput=()=>{stop();show(+range.value)};
+byId("play").onclick=()=>{if(timer){stop();return}if(current===6)show(0);
+ byId("play").textContent="Pause steps";timer=setInterval(()=>{show(current+1);if(current===6)stop()},1400)};
+byId("rotate").onclick=()=>toggle(!rotating);
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);toggle(false)};
+canvas.onpointermove=e=>{if(!drag)return;theta+=.009*(e.clientX-drag[0]);phi+=.009*(e.clientY-drag[1]);drag=[e.clientX,e.clientY];dirty=true};
+canvas.onpointerup=canvas.onpointercancel=()=>{drag=null};
+canvas.onkeydown=e=>{if(!e.key.startsWith("Arrow"))return;e.preventDefault();toggle(false);
+ theta+=e.key==="ArrowRight"?.12:e.key==="ArrowLeft"?-.12:0;
+ phi+=e.key==="ArrowUp"?.12:e.key==="ArrowDown"?-.12:0;dirty=true};
+function resize(){let r=Math.min(devicePixelRatio||1,2);canvas.width=canvas.clientWidth*r;canvas.height=canvas.clientHeight*r;dirty=true}
+function draw(t){
+ if(rotating){theta+=.00015*Math.min(t-last,50);dirty=true}last=t;
+ if(dirty){
+ const w=canvas.width,h=canvas.height,l=Math.min(w,h)/29,cs=Math.cos(theta),sn=Math.sin(theta),cp=Math.cos(phi),sp=Math.sin(phi);
+ const project=([x,y,z])=>{const b=z*cs-x*sn;return [w/2+l*(x*cs+z*sn),h/2+l*(y*cp+b*sp),b*cp-y*sp]};
+ ctx.clearRect(0,0,w,h);ctx.strokeStyle="#a9bcb8";ctx.lineWidth=Math.max(1,l/22);
+ for(let i=0;i<8;i++)for(let j=0;j<3;j++){if(i>>j&1)continue;
+ const p=[0,1,2].map(k=>(i>>k&1)*16-8),a=project(p);p[j]=8;const b=project(p);
+ ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+ const dots=points.map(project).sort((a,b)=>a[2]-b[2]);
+ for(const [x,y,z] of dots){
+ ctx.fillStyle=current===6?"#d2511b":current>0?(z>0?"#13615e":"#58a19c"):(z>0?"#254966":"#7893a3");
+ const radius=l*(current<2?.13:current<4?.19:current===6?.44:.28)*(1+.018*z);
+ ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();
+ if(current===6){ctx.strokeStyle="#d2511b";ctx.beginPath();ctx.arc(x,y,radius*2,0,Math.PI*2);ctx.stroke()}
+ }
+ dirty=false}
+ requestAnimationFrame(draw);
+}
+window.addEventListener("resize",resize);resize();show(0);toggle(rotating);requestAnimationFrame(draw);
+</script>
+</html>

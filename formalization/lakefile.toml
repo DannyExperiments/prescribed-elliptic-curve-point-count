@@ -1,0 +1,9 @@
+name = "pointcount"
+version = "0.1.0"
+defaultTargets = ["PointCount", "Lucas"]
+
+[[lean_lib]]
+name = "PointCount"
+
+[[lean_lib]]
+name = "Lucas"

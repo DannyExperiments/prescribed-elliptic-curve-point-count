@@ -1,0 +1,31 @@
+name: PDF build
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  manuscript:
+    name: Rebuild the manuscript and check its contents
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install LaTeX and Poppler
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-fonts-recommended lmodern poppler-utils
+      - name: Build and check references
+        working-directory: paper
+        run: |
+          export SOURCE_DATE_EPOCH=1797033600
+          pdflatex -halt-on-error -interaction=nonstopmode manuscript.tex
+          pdflatex -halt-on-error -interaction=nonstopmode manuscript.tex
+          if grep -E 'undefined references|undefined citations|Overfull' manuscript.log; then exit 1; fi
+          pdftotext manuscript.pdf manuscript.txt
+          grep -F '10.5281/zenodo.25110507' manuscript.txt
+          grep -F '1246400380199855369364361' manuscript.txt
+          grep -F '1246400380199720559637093' manuscript.txt

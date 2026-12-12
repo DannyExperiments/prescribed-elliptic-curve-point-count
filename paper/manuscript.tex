@@ -1,5 +1,11 @@
 \documentclass[11pt,a4paper,reqno]{amsart}
 \usepackage[a4paper,hmargin=1.18in,vmargin=1.07in,headsep=14pt]{geometry}
+% Keep the PDF trailer ID stable when the checkout path changes.
+\ifdefined\pdftrailerid
+  \edef\sourceid{\pdfmdfivesum file {\jobname.tex}}
+  \edef\setid{\noexpand\pdftrailerid{[<\sourceid><\sourceid>]}}
+  \setid
+\fi
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amssymb,booktabs,microtype}
 \usepackage[hidelinks]{hyperref}

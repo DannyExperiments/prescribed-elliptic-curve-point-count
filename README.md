@@ -9,7 +9,7 @@
 
 **Two 81-bit prime fields, one prescribed order.** A torsion sieve found a qualifying elliptic curve in each of two local simulations of Epoch AI's [FrontierMath challenge](https://epoch.ai/frontiermath/open-problems/elliptic-curve-point-count). PARI and SageMath confirmed both counts. Short point-order certificates prove the counts without rerunning either search.
 
-[Read the paper (PDF)](paper/manuscript.pdf) · [LaTeX source](paper/manuscript.tex) · [Bibliography](paper/references.bib) · [Solver](solve.py) · [Proof](proof/PROOF.md) · [Original question](evidence/epoch-problem.md) · [Priority audit](audits/PRIORITY.md)
+[Read the paper (PDF)](paper/manuscript.pdf) · [Zenodo record](https://zenodo.org/records/25110507) · [LaTeX source](paper/manuscript.tex) · [Bibliography](paper/references.bib) · [Solver](solve.py) · [Proof](proof/PROOF.md) · [Original question](evidence/epoch-problem.md) · [Priority audit](audits/PRIORITY.md)
 
 | Local test | First batch | Second batch |
 | --- | ---: | ---: |
@@ -59,6 +59,8 @@ The [reproduction guide](REPRODUCIBILITY.md) covers the slower timed experiments
 
 ## Citation
 
-DannyExperiments (2026). *A torsion sieve for elliptic curves with a prescribed point count*. Version 1.0.0. Zenodo DOI [10.5281/zenodo.25110507](https://doi.org/10.5281/zenodo.25110507). The DOI is reserved. Its link becomes active when Zenodo publishes the record.
+DannyExperiments (2026). *A torsion sieve for elliptic curves with a prescribed point count*. Version 1.0.0. Zenodo DOI [10.5281/zenodo.25110507](https://doi.org/10.5281/zenodo.25110507).
+
+[Zenodo archive](https://zenodo.org/records/25110507) · [GitHub release](https://github.com/DannyExperiments/prescribed-elliptic-curve-point-count/releases/tag/v1.0.0)
 
 [Research disclosure](AI_DISCLOSURE.md) · [Citation metadata](CITATION.cff) · [License status](LICENSE_STATUS.md)

@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[a4paper,hmargin=1.18in,vmargin=1.07in,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A torsion sieve for elliptic curves with a prescribed point count},
+pdfauthor={},pdfsubject={Two 81-bit examples with independently checkable order certificates}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sqf}{\operatorname{sf}}
+\newcommand{\targ}{1246400380200370128814080}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.036}
+\raggedbottom
+\title[A torsion sieve for prescribed point counts]{A torsion sieve for elliptic curves\\with a prescribed point count}
+\date{December 12, 2026}
+\keywords{elliptic curves, prescribed cardinality, rational torsion, character sieve}
+\begin{document}
+\begin{abstract}
+We give a search algorithm for the fixed-cardinality option of the FrontierMath prescribed point-count problem. For one order $N$ we construct curves over two different 81-bit prime fields. The absolute squarefree parts of the two CM discriminants have 73 and 75 bits. A sieve for rational torsion reduces most of the work to table lookups and repeated Montgomery doublings. In two local simulations the same program produced an answer in 292 and 561 seconds, respectively. Points of orders $2^{59}$ and $2^{60}$ certify the two counts by Hasse's bound. The certificates are independent of the search heuristics.
+\end{abstract}
+\maketitle
+
+\section{The prescribed count}
+
+Given a prime $p$ and an integer $N$ in the Hasse interval, find an elliptic curve over $\Fp$ with exactly $N$ rational points, counting the identity. Epoch AI~\cite{epoch} allows the solver to fix $N$ before the verifier supplies $p$. A single correct answer for $p>2^{80}$ suffices within a shared budget of thirty minutes and at most twenty challenges. We choose
+\begin{equation}\label{n}
+ N=2^{63}\cdot 3^3\cdot 5\cdot7\cdot11\cdot13
+  =\targ.
+\end{equation}
+The Hasse condition $(p+1-N)^2<4p$ is equivalent to $(p-1-N)^2<4N$. Hence every compatible prime is strictly between $2^{80}$ and $2^{81}$. The large power of two in~\eqref{n} serves twice. It makes most of the scalar multiplication a sequence of doublings and gives a short proof of the count.
+
+\begin{theorem}\label{main}
+For each column of Table~\ref{curves}, the curve
+\[
+ C/\Fp:\qquad Y^2=X^3+aX^2+bX
+\]
+is nonsingular and has exactly $N$ rational points. Put $t=p+1-N$ and $D=t^2-4p$. The table gives the positive squarefree part $\sqf(|D|)$ in both cases.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\caption{Two examples for the same cardinality.}\label{curves}
+\small\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& First field & Second field\\
+\midrule
+$p$ & $1246400380199855369364361$ & $1246400380199720559637093$\\
+$a$ & $254365658808815726825825$ & $700721911132024957041717$\\
+$b$ & $137433509973285836744176$ & $336858892574731895449235$\\
+$t$ & $-514759449718$ & $-649569176986$\\
+$\sqf(|D|)$ & $8195528176606672408295$ & $31692093091032033656279$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The strategy is to generate many curves with a portion of their torsion already known, an approach used in several related searches~\cite{torsion,ecm}. A choice of small fractions makes the divisibility conditions cheap to test. After sieving, an exponent test eliminates almost all remaining candidates. The final check needs fewer than sixty affine doublings per certificate and no class polynomial.
+
+\newpage
+\section{An elementary certificate}
+
+\begin{lemma}\label{hasse}
+Let $C/\Fp$ be an elliptic curve, and suppose that $|p+1-N|<2\sqrt p$. If a point $Q\in C(\Fp)$ has order $m$ with $m\mid N$ and $m^2>16p$, then $\#C(\Fp)=N$.
+\end{lemma}
+\begin{proof}
+By Lagrange's theorem $m$ divides $\#C(\Fp)$. Hasse's bound~\cite{silverman} puts this integer and $N$ in an interval of length $4\sqrt p<m$. At most one multiple of $m$ lies in that interval.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The factorizations of the two positive integers $-D$, in the order of the columns, are
+\begin{align*}
+  4p_1-t_1^2&=2^6\cdot3^2\cdot5\cdot1639105635321334481659,\\
+  4p_2-t_2^2&=2^4\cdot3^2\cdot300981649\cdot105295765360871.
+\end{align*}
+The primes in these products and the two field primes have the recursive primality certificates described below. Substitution gives the nonzero residues $34196527333454662546771$ and $86360893950001405855359$ for the discriminant $16b^2(a^2-4b)$.
+
+For each column of Table~\ref{cert}, substitute $Q=(x,y)$ into the corresponding equation of Table~\ref{curves}. The residue of $y^2-x(x^2+ax+b)$ is zero. Starting at $Q$, repeat the following calculation exactly $k-1$ times modulo $p$ using the affine doubling formulas
+\begin{equation}\label{dbl}
+ \lambda=\frac{3x^2+2ax+b}{2y},\qquad x'=\lambda^2-a-2x,\qquad
+ y'=\lambda(x-x')-y.
+\end{equation}
+Every denominator is invertible. The terminal point is $(x_*,0)$ as recorded in the last row. It is a nonidentity point of order two. Therefore $Q$ has exact order $2^k$. Both powers divide $N$, and even the smaller satisfies $2^{118}>16p$. Lemma~\ref{hasse} applies.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{Witnesses and the final nonidentity point in each doubling chain.}\label{cert}
+\small\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& First field & Second field\\
+\midrule
+$x$ & $758373767428966020354726$ & $658429586069948214502530$\\
+$y$ & $452228262787791016364807$ & $336422518324522973424929$\\
+$k$ & $59$ & $60$\\
+$x_*$ & $369459090163994897659194$ & $1051947659764732884433737$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Primality and replay.}
+For each claimed prime $s>2$ the proof data give the complete factorization of $s-1$ and an integer $g$ with
+\[
+ g^{s-1}\equiv1\pmod{s},\qquad
+ \gcd(g^{(s-1)/r}-1,s)=1\quad\text{for every prime }r\mid s-1.
+\]
+Modulo any prime divisor of $s$, the order of $g$ is therefore $s-1$, forcing that divisor to be at least $s$. Checking the data in increasing order of $s$ reduces everything to the prime 2. For the two field primes one can take $g=7$ and $g=2$, respectively. The corresponding factorizations are
+\begin{align*}
+ p_1-1&=2^3\cdot3\cdot5\cdot67\cdot175859\cdot8299667\cdot106212653,\\
+ p_2-1&=2^2\cdot3\cdot229\cdot525193\cdot863618457101503.
+\end{align*}
+The files \file{verification/first.py} and \file{verification/second.py} check these certificates and the doublings using only integer arithmetic.
+\newpage
+\section{A family with visible torsion}
+
+We now explain the search. Throughout this section $p>3$. Choose $w$ with $w(1-w^2)(1-9w^2)\ne0$ in $\Fp$. Set
+\begin{equation}\label{family}
+ A_{24}=\frac{(1-w)^3(3w+1)}{16w^3},\quad A=4A_{24}-2,
+ \qquad a=Aw,\quad b=w^2.
+\end{equation}
+The change $X=wx$, $Y=w^2y$ identifies $C$ with the Montgomery model $wy^2=x^3+Ax^2+x$. Its Weierstrass discriminant in the coordinates of Theorem~\ref{main} is
+\[
+ \Delta=16w^6(A^2-4)=(1-w^2)^3(1-9w^2).
+\]
+The Suyama relation between the abscissa of a testing point and that of a 3-torsion point~\cite[\S3.1.2]{ecm} is especially useful here. For $f(X)=X^3+aX^2+bX$ one has
+\begin{equation}\label{start}
+ f(w^4)=w^6(w^2-1)^2(4w^2+5)/4.
+\end{equation}
+When $4w^2+5$ is a nonzero square, let $P_0$ be either point above $X=w^4$. Both signs give the same order test.
+
+\begin{proposition}\label{sieve}
+Require $(1-w)(1+3w)$ and $(1+w)(1-3w)$ to be squares. For $p\equiv1\bmod4$, also require $\Delta$ to be a fourth power. For $p\equiv1\bmod3$, require $1-9w^2$ to be a cube. Then $C[d]\subseteq C(\Fp)$ for $d=\gcd(12,p-1)$, and $24$ divides $\#C(\Fp)$. In particular, for $p\equiv1\bmod12$ the order is divisible by $144$.
+\end{proposition}
+\begin{proof}
+The affine doubling law~\eqref{dbl} gives the identity
+\[
+ X([2]P)=\frac{(X(P)^2-b)^2}{4f(X(P))}
+\]
+for a point $P$ with nonzero ordinate. Thus the halves of $T$ have abscissas $\pm w$. The point $W=(w^2,w(w^2-1)/2)$ has order 3, since $3X^4+4aX^3+6bX^2-b^2$ vanishes at its abscissa. The values $4f(w)$ and $4f(-w)$ are $(1-w)^3(1+3w)$ and $(1+w)^3(1-3w)$, respectively. The four rational points above $\pm w$ double to $T=(0,0)$. Their differences from a fixed one give the full group $C[2]$. Together with one of the halves, this gives a subgroup of order 8.
+
+Write $0,e,f_1$ for the roots of the cubic. By the halving criterion on a split cubic~\cite{halves}, $-e$ and $-f_1$ are squares because $T$ is twice a rational point. When $p\equiv1\bmod4$, $-1$ is a square and $(e-f_1)^2=\Delta/(16w^4)$ is a fourth power. Hence $e-f_1$ is a square. Applying the same criterion to the other two roots proves rationality of $C[4]$.
+
+When $p\equiv1\bmod3$, Frobenius on $C[3]$ fixes $W$ and has determinant 1. It is the identity or has order 3. Translate to short form $y^2=x^3+ux+v$. The monic 3-division quartic is $x^4+2ux^2+4vx-u^2/3$. Its three pairings of roots give the resolvent with roots $x_i x_j+x_k x_l$. Substituting $z+2u/3$ in that resolvent gives $z^3+\Delta/27$. This splits with distinct roots, since $\Delta$ is a cube and $\Fp$ contains the cube roots of unity. An order-three element would cycle three of the four torsion lines and hence the three pairings. All pairings are fixed, so the action is trivial. Combining the rational primary torsion groups gives the stated inclusion.
+\end{proof}
+
+\newpage
+\section{From small fractions to an order test}
+
+\subsection{Character tables}
+Write $w=i/j$ where $j=3q$, $q$ is prime, and $0<i<q$. The fractions in the search are distinct modulo $p$. In fact $q\le24\,000\,000$, so equality modulo $p$ implies $iq'=i'q$ over the integers, which gives $q=q'$ and $i=i'$. All the factors excluded in~\eqref{family} are nonzero.
+
+Fix a primitive $d$-th root of unity $\zeta$ in $\Fp$. Let $h(s)$ be the residue modulo $d$ satisfying $\zeta^{h(s)}=s^{(p-1)/d}$. Only primes in the table require exponentiation. Composite entries follow from $h(uv)=h(u)+h(v)$. For each candidate compute
+\begin{align*}
+ u_-&=h(j-i)-h(j), &u_+&=h(j+i)-h(j),\\
+ v_-&=h(q-i)-h(q), &v_+&=h(q+i)-h(q).
+\end{align*}
+The first two conditions of Proposition~\ref{sieve} become evenness of $u_-+v_+$ and $u_++v_-$. If $4\mid d$, test $v_-+v_+-u_--u_+\equiv0\bmod4$. If $3\mid d$, test $v_-+v_+\equiv0\bmod3$. These are lookups at offsets from two centers. In particular there is no field division for each trial. For survivors, quadratic reciprocity tests the small integer $4i^2+5j^2$ in~\eqref{start}.
+
+\subsection{Two selective tests}
+With $4\mid d$ the program prefers square $w$. With $3\mid d$ it prefers $w(1-w^2)$ a cube if $p\not\equiv1\bmod9$, and a noncube otherwise. These two additional restrictions can discard solutions. They use only $h(i)-h(j)$ and the four entries above.
+
+For motivation, suppose $3\mid d$ and let $F$ denote Frobenius. On the 3-adic Tate module write $F=1+3M$. At the desired order, $\det M=N/9\equiv0\bmod3$ and $\operatorname{tr}M\equiv(p-1)/3\bmod3$. Thus $M$ modulo 3 has two invariant lines when $p\not\equiv1\bmod9$. Otherwise it has one, since $3^4\nmid N$ precludes the zero matrix modulo 3. The flex tangent at $W$ evaluates at $-W$ to $\pm w(w^2-1)$. The cube condition tests whether the line of $W$ is invariant.
+
+Indeed, let $L$ be the flex function, normalized to leading coefficient 1 at the identity $O$. Its divisor is $3[W]-3[O]$. Choose $H$ with divisor $[3]^*([W]-[O])$, which is principal since $3W=O$. Normalizing at $O$ makes $H$ rational over $\Fp$. Then $L\circ[3]$ equals $H^3$ times a cube in $\Fp^\times$, by comparing leading terms at $O$. For $3R=-W$, the value $L(-W)$ is a cube exactly when $H(R)\in\Fp$, since $\Fp$ contains all cube roots of unity. Equivalently,
+\[
+ 1=H(FR)/H(R)=H(R-MW)/H(R).
+\]
+By the function definition of the Weil pairing~\cite[Chap.~III]{silverman}, this tests trivial pairing of $W$ with $MW$. The orthogonal complement of $W$ is its own line. The line counts motivate the filter without making a distributional assumption in Theorem~\ref{main}.
+
+\subsection{Multiplication}
+If $\#C(\Fp)=N$, the quotient by $C[d]$ has order $N/d^2$. Multiplication by $N/d^2$ therefore lands in $C[d]$, and $[N/d]P_0=O$. For the two fields $N/d=45045\cdot2^{61}$. The program uses a differential addition chain for the odd part and then Montgomery doubling~\cite{mont}. From $(U:V)=(w^3:1)$ in Montgomery coordinates each doubling has the form
+\[
+ s=(U+V)^2,\quad t'=(U-V)^2,\qquad
+ (U':V')=(st':(s-t')(t'+A_{24}(s-t'))).
+\]
+A final zero denominator triggers an affine check on $[135135]P_0$ by Lemma~\ref{hasse}.
+\newpage
+\section{Two timed runs}
+
+For each run we sampled twenty primes before starting the clock. Draw an integer uniformly from $[-\lfloor2\sqrt N\rfloor,\lfloor2\sqrt N\rfloor]$ and add it to $N+1$. Reject composites and require $\sqf(|D|)\ge 2^{72}$. This last threshold is our simulation choice. The public prompt specifies a large squarefree part without giving the exact sampling law.
+
+The same \file{solve.py} ran in a fresh process for each pair $(p,N)$. It makes a short search on each input. A priority based on the Hasse semicircle, local torsion weights and a truncated class-number Euler product chooses where to spend most of the time. A decreasing threshold accounts for the remaining calls. On a miss the program reports an uncertified trial curve. Every curve returned was counted separately using PARI/GP~\cite{pari}.
+
+\begin{table}[h]
+\centering
+\caption{Local runs with a common 1,800-second budget per batch.}\label{time}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& First batch & Second batch\\
+\midrule
+Sampling seed & $432106$ & $16665366395518200897$\\
+Index of successful challenge & $5$ & $15$\\
+Numerator $i$ & $2229249$ & $337186$\\
+Denominator $j$ & $28008291$ & $70644669$\\
+Candidates tested in the main search & $1\,038\,397\,440$ & $2\,903\,284\,736$\\
+Elapsed time including point counts & $292.0002$ s & $561.236$ s\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The second seed is the unsigned big-endian integer given by the first eight bytes of the solver's SHA-256 digest. To reconstruct each curve, use Table~\ref{time}. Substitute $w=i/j$ in~\eqref{family} and~\eqref{start} to recover the coefficients and testing point up to sign. The two points in Table~\ref{cert} are $[135135]P_0$ up to sign.
+
+The source contains the native search kernel. It works in batches, using one simultaneous inversion per batch in each lane. The vector path uses two 52-bit limbs per field residue. There is also a scalar path with two 64-bit limbs.
+
+The runs used CPython 3.12, GCC 14.2 and four OpenMP threads on an AMD EPYC 9V74 with AVX-512 IFMA. Timings include compilation, earlier challenges and independent counts. A preliminary implementation with fewer filters ran concurrently for part of the tests and found no curve in 1,730 seconds. The two successes give no uniform time guarantee. New prime sequences, compilation restrictions and processor differences can change the outcome. Epoch's own verifier has not evaluated these runs.
+
+\paragraph{Research disclosure.}
+DannyExperiments directed the project. OpenAI Codex developed the search, produced and checked the examples, and prepared this manuscript. The algebraic certificates and PARI computations are separate checks. Human peer review is outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{ecm} R. Barbulescu, J.\,W. Bos, C. Bouvier, T. Kleinjung and P.\,L. Montgomery,
+\emph{Finding ECM-friendly curves through a study of Galois properties},
+\href{https://arxiv.org/abs/1202.4285}{arXiv:1202.4285}.
+\bibitem{epoch} Epoch AI, \href{https://epoch.ai/frontiermath/open-problems/elliptic-curve-point-count}{\emph{Elliptic Curves with Prescribed Number of Points}}, FrontierMath Open Problems, accessed 12 December 2026.
+\bibitem{mont} P.\,L. Montgomery, \emph{Speeding the Pollard and elliptic curve methods of factorization}, Math. Comp. \textbf{48} (1987), 243--264.
+\bibitem{pari} The PARI Group, \href{https://pari.math.u-bordeaux.fr/}{\emph{PARI/GP}}, functions \file{ellcard}, \file{ellmul} and \file{ellorder}.
+\bibitem{silverman} J.\,H. Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Springer, 2009.
+\bibitem{torsion} A.\,V. Sutherland, \emph{Constructing elliptic curves over finite fields with prescribed torsion}, \href{https://arxiv.org/abs/0811.0296}{arXiv:0811.0296}.
+\bibitem{halves} Yu.\,G. Zarhin, \emph{Division by 2 on elliptic curves}, \href{https://arxiv.org/abs/1605.09279}{arXiv:1605.09279}.
+\end{thebibliography}
+\end{document}

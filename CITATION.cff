@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Private research manuscript for review."
+title: "A torsion sieve for elliptic curves with a prescribed point count"
+type: software
+authors:
+  - name: DannyExperiments
+repository-code: "https://github.com/DannyExperiments/prescribed-elliptic-curve-point-count"
+abstract: "A fixed-cardinality search and two checkable examples over 81-bit prime fields."

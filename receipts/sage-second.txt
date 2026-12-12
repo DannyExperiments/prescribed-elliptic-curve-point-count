@@ -1,0 +1,68 @@
+SageMath version 10.7, Release Date: 2025-08-09
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0
+e747467098982c41fe55b3e32b1012c1368973569995af3993a7c23b54a75ef0  solve.py
+Seed 16665366395518200897. Sampling 20 compatible primes for N = 1246400380200370128814080.
+Challenge 1, p = 1246400380200865857701999, absolute squarefree part = 1184963597621265877220399
+Challenge 1, priority 19.53, cutoff 340
+Miss. The output is a trial curve with no certificate.
+[0, 331075100990854993452080, 0, 16, 0] gives 1246400380201060903454448 after 0.250 seconds
+Challenge 2, p = 1246400380198238102780087, absolute squarefree part = 110016627793323917916071
+Challenge 2, priority 7.40, cutoff 340
+Miss. The output is a trial curve with no certificate.
+[0, 486875148514936758898458, 0, 16, 0] gives 1246400380198168082766480 after 0.467 seconds
+Challenge 3, p = 1246400380199109854951249, absolute squarefree part = 13270747310406210016391
+Challenge 3, priority 57.58, cutoff 340
+Miss. The output is a trial curve with no certificate.
+[0, 553955724532937713311658, 0, 9, 0] gives 1246400380199307893957184 after 0.690 seconds
+Challenge 4, p = 1246400380198290953856179, absolute squarefree part = 165658253808674260753679
+Challenge 4, priority 7.61, cutoff 340
+Miss. The output is a trial curve with no certificate.
+[0, 720575219802136957698090, 0, 16, 0] gives 1246400380196561357951016 after 0.907 seconds
+Challenge 5, p = 1246400380199837936143111, absolute squarefree part = 130621457826869384292095
+Challenge 5, priority 120.85, cutoff 340
+Miss. The output is a trial curve with no certificate.
+[0, 562611282729093512842348, 0, 36, 0] gives 1246400380200162188405376 after 1.135 seconds
+Challenge 6, p = 1246400380200191402359211, absolute squarefree part = 1238414593782770592134855
+Challenge 6, priority 16.24, cutoff 340
+Miss. The output is a trial curve with no certificate.
+[0, 962844293704647858322414, 0, 100, 0] gives 1246400380199475915399672 after 1.346 seconds
+Challenge 7, p = 1246400380199289540285091, absolute squarefree part = 106053609772686345689895
+Challenge 7, priority 39.72, cutoff 300
+Miss. The output is a trial curve with no certificate.
+[0, 614631187485774654552784, 0, 400, 0] gives 1246400380199053396118376 after 1.552 seconds
+Challenge 8, p = 1246400380199239248835543, absolute squarefree part = 102964222081760365962191
+Challenge 8, priority 104.69, cutoff 300
+Miss. The output is a trial curve with no certificate.
+[0, 258947447409814248372763, 0, 361, 0] gives 1246400380200948172459560 after 1.770 seconds
+Challenge 9, p = 1246400380200118262157397, absolute squarefree part = 34181699361474337454031
+Challenge 9, priority 259.95, cutoff 300
+Miss. The output is a trial curve with no certificate.
+[0, 590012014295913970251894, 0, 169, 0] gives 1246400380201051339886856 after 2.025 seconds
+Challenge 10, p = 1246400380201764276977933, absolute squarefree part = 190122026126848592236151
+Challenge 10, priority 67.28, cutoff 300
+Miss. The output is a trial curve with no certificate.
+[0, 910456527725507499198675, 0, 64, 0] gives 1246400380201277501431128 after 2.234 seconds
+Challenge 11, p = 1246400380202380640829637, absolute squarefree part = 6551687195183548119911
+Challenge 11, priority 209.59, cutoff 300
+Miss. The output is a trial curve with no certificate.
+[0, 279804166984207898961717, 0, 49, 0] gives 1246400380201914619726992 after 2.446 seconds
+Challenge 12, p = 1246400380199111456995349, absolute squarefree part = 212584173345709990573031
+Challenge 12, priority 67.31, cutoff 235
+Miss. The output is a trial curve with no certificate.
+[0, 326206349505236201635452, 0, 64, 0] gives 1246400380201037575580640 after 2.660 seconds
+Challenge 13, p = 1246400380202417956643167, absolute squarefree part = 22000075089511135768359
+Challenge 13, priority 21.10, cutoff 235
+Miss. The output is a trial curve with no certificate.
+[0, 971586407484176497452637, 0, 144, 0] gives 1246400380202138643049752 after 2.870 seconds
+Challenge 14, p = 1246400380198431604816333, absolute squarefree part = 8525876603865226431839
+Challenge 14, priority 226.54, cutoff 235
+Miss. The output is a trial curve with no certificate.
+[0, 983319331090804172657650, 0, 289, 0] gives 1246400380197133121095368 after 3.111 seconds
+Challenge 15, p = 1246400380199720559637093, absolute squarefree part = 31692093091032033656279
+Challenge 15, priority 532.53, cutoff 175
+Setup 1.953s
+2903276544 tests in 505.598s (5742261/s)
+Checking i=337186 j=70644669
+Certified #E = 1246400380200370128814080, witness of exact order 1152921504606846976
+[0, 700721911132024957041717, 0, 336858892574731895449235, 0] gives 1246400380200370128814080 after 510.151 seconds
+PASS

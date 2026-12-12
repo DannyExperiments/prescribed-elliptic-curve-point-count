@@ -10,7 +10,7 @@
 \usepackage{lmodern,amssymb,booktabs,microtype}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={A torsion sieve for elliptic curves with a prescribed point count},
-pdfauthor={},pdfsubject={Two 81-bit examples with independently checkable order certificates}}
+pdfauthor={DannyExperiments},pdfsubject={Two 81-bit examples with independently checkable order certificates}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -23,8 +23,9 @@ pdfauthor={},pdfsubject={Two 81-bit examples with independently checkable order 
 \linespread{1.036}
 \raggedbottom
 \title[A torsion sieve for prescribed point counts]{A torsion sieve for elliptic curves\\with a prescribed point count}
+\author{DannyExperiments}
 \date{December 12, 2026}
-\thanks{Reserved DOI \href{https://doi.org/10.5281/zenodo.25110507}{\texttt{10.5281/zenodo.25110507}}. Private manuscript for review.}
+\thanks{Version 1.0.0. Zenodo DOI \href{https://doi.org/10.5281/zenodo.25110507}{\texttt{10.5281/zenodo.25110507}}. Preprint.}
 \keywords{elliptic curves, prescribed cardinality, rational torsion, character sieve}
 \begin{document}
 \begin{abstract}
@@ -151,7 +152,7 @@ The affine doubling law~\eqref{dbl} gives the identity
 \[
  X([2]P)=\frac{(X(P)^2-b)^2}{4f(X(P))}
 \]
-for a point $P$ with nonzero ordinate. Thus the halves of $T$ have abscissas $\pm w$. The point $W=(w^2,w(w^2-1)/2)$ has order 3, since $3X^4+4aX^3+6bX^2-b^2$ vanishes at its abscissa. The values $4f(w)$ and $4f(-w)$ are $(1-w)^3(1+3w)$ and $(1+w)^3(1-3w)$, respectively. The four rational points above $\pm w$ double to $T=(0,0)$. Their differences from a fixed one give the full group $C[2]$. Together with one of the halves, this gives a subgroup of order 8.
+for a point $P$ with nonzero ordinate. Thus the halves of $T=(0,0)$ have abscissas $\pm w$. The point $W=(w^2,w(w^2-1)/2)$ has order 3, since $3X^4+4aX^3+6bX^2-b^2$ vanishes at its abscissa. The values $4f(w)$ and $4f(-w)$ are $(1-w)^3(1+3w)$ and $(1+w)^3(1-3w)$, respectively. The four rational points above $\pm w$ double to $T$. Their differences from a fixed one give the full group $C[2]$. Together with one of the halves, this gives a subgroup of order 8.
 
 Write $0,e,f_1$ for the roots of the cubic. By the halving criterion on a split cubic~\cite{halves}, $-e$ and $-f_1$ are squares because $T$ is twice a rational point. When $p\equiv1\bmod4$, $-1$ is a square and $(e-f_1)^2=\Delta/(16w^4)$ is a fourth power. Hence $e-f_1$ is a square. Applying the same criterion to the other two roots proves rationality of $C[4]$.
 
@@ -218,7 +219,7 @@ The second seed is the unsigned big-endian integer given by the first eight byte
 
 The source contains the native search kernel. It works in batches, using one simultaneous inversion per batch in each lane. The vector path uses two 52-bit limbs per field residue. There is also a scalar path with two 64-bit limbs.
 
-The runs used CPython 3.12, GCC 14.2 and four OpenMP threads on an AMD EPYC 9V74 with AVX-512 IFMA. Timings include compilation, earlier challenges and independent counts. A preliminary implementation with fewer filters ran concurrently for part of the tests and found no curve in 1,730 seconds. The two successes give no uniform time guarantee. New prime sequences, compilation restrictions and processor differences can change the outcome. Epoch's own verifier has not evaluated these runs.
+We used CPython 3.12, GCC 14.2 and four threads on an AMD EPYC 9V74 with AVX-512 IFMA. Times include compilation, earlier challenges and point counts. A preliminary search with fewer filters ran concurrently for part of the tests, finding no hit in 1,730 seconds. SageMath 10.7~\cite{sage} confirmed both orders and full rational 3- and 4-torsion. Replays with the same seeds took 162 and 510 seconds. Timing depends on the primes, compiler and CPU. Official Epoch evaluation is outstanding.
 
 \paragraph{Research disclosure.}
 DannyExperiments directed the project. OpenAI Codex developed the search, produced and checked the examples, and prepared this manuscript. The algebraic certificates and PARI computations are separate checks. Human peer review is outstanding.
@@ -230,6 +231,7 @@ DannyExperiments directed the project. OpenAI Codex developed the search, produc
 \bibitem{epoch} Epoch AI, \href{https://epoch.ai/frontiermath/open-problems/elliptic-curve-point-count}{\emph{Elliptic Curves with Prescribed Number of Points}}, FrontierMath Open Problems, accessed 12 December 2026.
 \bibitem{mont} P.\,L. Montgomery, \emph{Speeding the Pollard and elliptic curve methods of factorization}, Math. Comp. \textbf{48} (1987), 243--264.
 \bibitem{pari} The PARI Group, \href{https://pari.math.u-bordeaux.fr/}{\emph{PARI/GP}}, functions \file{ellcard}, \file{ellmul} and \file{ellorder}.
+\bibitem{sage} The Sage Developers, \href{https://www.sagemath.org/}{\emph{SageMath}}, version 10.7, 2025.
 \bibitem{silverman} J.\,H. Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Springer, 2009.
 \bibitem{torsion} A.\,V. Sutherland, \emph{Constructing elliptic curves over finite fields with prescribed torsion}, \href{https://arxiv.org/abs/0811.0296}{arXiv:0811.0296}.
 \bibitem{halves} Yu.\,G. Zarhin, \emph{Division by 2 on elliptic curves}, \href{https://arxiv.org/abs/1605.09279}{arXiv:1605.09279}.

@@ -13,4 +13,6 @@ PY
 python3 -B verification/first.py
 python3 -B verification/second.py
 python3 -B verification/reconstruct.py
+python3 -B verification/negative_controls.py
+python3 -B verification/transcripts.py
 python3 -B visualization/window.py

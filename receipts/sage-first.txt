@@ -1,0 +1,35 @@
+SageMath version 10.7, Release Date: 2025-08-09
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0
+e747467098982c41fe55b3e32b1012c1368973569995af3993a7c23b54a75ef0  solve.py
+SageMath 10.7
+p = 1246400380199855369364361, squarefree part = 8195528176606672408295
+Full rational 3- and 4-torsion. Witness order = 576460752303423488. #E = 1246400380200370128814080.
+p = 1246400380199720559637093, squarefree part = 31692093091032033656279
+Full rational 3- and 4-torsion. Witness order = 1152921504606846976. #E = 1246400380200370128814080.
+PASS
+TIMED REPLAY
+Seed 432106. Sampling 20 compatible primes for N = 1246400380200370128814080.
+Challenge 1, p = 1246400380202506682688547, absolute squarefree part = 11687196175161234124199
+Challenge 1, priority 30.18, cutoff 340
+Miss. The output is a trial curve with no certificate.
+[0, 1107911449068894829056478, 0, 9, 0] gives 1246400380202792388798816 after 0.258 seconds
+Challenge 2, p = 1246400380201467746832491, absolute squarefree part = 945209051615796354082055
+Challenge 2, priority 13.91, cutoff 340
+Miss. The output is a trial curve with no certificate.
+[0, 707832314682315016719624, 0, 81, 0] gives 1246400380201042178662104 after 0.457 seconds
+Challenge 3, p = 1246400380198519712610371, absolute squarefree part = 390390348462238074373055
+Challenge 3, priority 6.81, cutoff 340
+Miss. The output is a trial curve with no certificate.
+[0, 420784768355020254976791, 0, 625, 0] gives 1246400380199824315320912 after 0.673 seconds
+Challenge 4, p = 1246400380201764681715697, absolute squarefree part = 11878217677327638827519
+Challenge 4, priority 58.86, cutoff 340
+Miss. The output is a trial curve with no certificate.
+[0, 292125089109788597277103, 0, 16, 0] gives 1246400380203031211999280 after 0.876 seconds
+Challenge 5, p = 1246400380199855369364361, absolute squarefree part = 8195528176606672408295
+Challenge 5, priority 372.02, cutoff 340
+Setup 2.563s
+1038410752 tests in 159.999s (6490124/s)
+Checking i=2229249 j=28008291
+Certified #E = 1246400380200370128814080, witness of exact order 576460752303423488
+[0, 254365658808815726825825, 0, 137433509973285836744176, 0] gives 1246400380200370128814080 after 162.361 seconds
+PASS

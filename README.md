@@ -3,26 +3,31 @@
 [![Repository verification](https://github.com/DannyExperiments/prescribed-elliptic-curve-point-count/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/prescribed-elliptic-curve-point-count/actions/workflows/verify.yml)
 [![Partial Lean verification](https://github.com/DannyExperiments/prescribed-elliptic-curve-point-count/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/prescribed-elliptic-curve-point-count/actions/workflows/lean.yml)
 [![PDF build](https://github.com/DannyExperiments/prescribed-elliptic-curve-point-count/actions/workflows/pdf.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/prescribed-elliptic-curve-point-count/actions/workflows/pdf.yml)
-[![Reserved DOI](https://img.shields.io/badge/DOI%20reserved-10.5281%2Fzenodo.25110507-168276)](https://doi.org/10.5281/zenodo.25110507)
+[![Zenodo DOI 10.5281/zenodo.25110507](https://zenodo.org/badge/DOI/10.5281/zenodo.25110507.svg)](https://doi.org/10.5281/zenodo.25110507)
 
-**Two 81-bit prime fields, one prescribed order.** The same solver found a qualifying curve in each of two local simulations of Epoch AI's [FrontierMath challenge](https://epoch.ai/frontiermath/open-problems/elliptic-curve-point-count). PARI counted both curves independently. Short point-order certificates prove the counts without rerunning either search.
+## About
 
-[Read the paper (PDF)](paper/manuscript.pdf) · [LaTeX source](paper/manuscript.tex) · [Solver](solve.py) · [Proof](proof/PROOF.md) · [Original question](evidence/epoch-problem.md) · [Priority audit](audits/PRIORITY.md)
+**Two 81-bit prime fields, one prescribed order.** A torsion sieve found a qualifying elliptic curve in each of two local simulations of Epoch AI's [FrontierMath challenge](https://epoch.ai/frontiermath/open-problems/elliptic-curve-point-count). PARI and SageMath confirmed both counts. Short point-order certificates prove the counts without rerunning either search.
+
+[Read the paper (PDF)](paper/manuscript.pdf) · [LaTeX source](paper/manuscript.tex) · [Bibliography](paper/references.bib) · [Solver](solve.py) · [Proof](proof/PROOF.md) · [Original question](evidence/epoch-problem.md) · [Priority audit](audits/PRIORITY.md)
 
 | Local test | First batch | Second batch |
 | --- | ---: | ---: |
 | Field prime | 1246400380199855369364361 | 1246400380199720559637093 |
 | Bits in the absolute squarefree part of the CM discriminant | 73 | 75 |
 | Successful challenge | 5 | 15 |
-| Total wall time | 292.0002 s | 561.236 s |
+| Original wall time | 292.0002 s | 561.236 s |
+| SageMath replay | [162.361 s](receipts/sage-first.txt) | [510.151 s](receipts/sage-second.txt) |
 | Witness order | 2⁵⁹ | 2⁶⁰ |
 | Evidence | [Certificate](verification/first.py) · [Log](receipts/first-run.txt) | [Certificate](verification/second.py) · [Log](receipts/second-run.txt) |
 
-## What to submit
+## Running the solver
 
 The complete submission is the single file **[`solve.py`](solve.py)**. Request **fixed N = 1246400380200370128814080**. Leave `p` and `s` unset. Every compatible prime exceeds 2⁸⁰.
 
-The algorithm is probabilistic. The public rule allows up to 20 challenges in 30 minutes and requires one qualifying answer. The local tests used a separately implemented sampler. There is no guarantee on a new batch or a different CPU. Official Epoch evaluation and human review are outstanding. This repository is private.
+Both SageMath replays used the original seeds. They reproduced all twenty inputs, outputs and counts across the two runs.
+
+The algorithm is probabilistic. The public rule allows up to 20 challenges in 30 minutes and requires one qualifying answer. The local tests used a separately implemented sampler. There is no guarantee on a new batch or a different CPU. Official Epoch evaluation and human review are outstanding.
 
 ## Explore the proof in 3D
 
@@ -40,11 +45,13 @@ For each example, the checker starts from a point Q and doubles it until reachin
 
 ## Reproduce the checks
 
-From the repository root, the following command checks the artifact hashes, both primality and order certificates, and the reconstruction of the curves from the two search logs. It runs offline with Python 3.8 or later and a POSIX shell.
+From the repository root, the following command checks the artifact hashes, both primality and order certificates, and the reconstruction of the curves from the search logs. It also tests rejection of 14 deliberately altered certificates. It runs offline with Python 3.8 or later and a POSIX shell.
 
 ```sh
 sh verification/check.sh
 ```
+
+The [SageMath audit](verification/sage_audit.py) reconstructs both curves, checks rational 3- and 4-torsion, verifies the witness orders and counts points on short Weierstrass models.
 
 The [partial Lean formalization](formalization/) checks both modular doubling traces, the arithmetic of the recursive primality certificates and the Hasse-interval uniqueness implication. To rebuild with Lean 4.30.0, run `sh formalization/verify.sh`. The [axiom report](receipts/lean.txt) records the local kernel audit.
 
@@ -52,6 +59,6 @@ The [reproduction guide](REPRODUCIBILITY.md) covers the slower timed experiments
 
 ## Citation
 
-DannyExperiments (2026). *A torsion sieve for elliptic curves with a prescribed point count*. Version 1.0.0. Reserved DOI [10.5281/zenodo.25110507](https://doi.org/10.5281/zenodo.25110507). This identifier is reserved for the unpublished Zenodo draft and may not resolve until publication.
+DannyExperiments (2026). *A torsion sieve for elliptic curves with a prescribed point count*. Version 1.0.0. Zenodo DOI [10.5281/zenodo.25110507](https://doi.org/10.5281/zenodo.25110507). The DOI is reserved. Its link becomes active when Zenodo publishes the record.
 
-[Research disclosure](AI_DISCLOSURE.md) · [Citation metadata](CITATION.cff)
+[Research disclosure](AI_DISCLOSURE.md) · [Citation metadata](CITATION.cff) · [License status](LICENSE_STATUS.md)

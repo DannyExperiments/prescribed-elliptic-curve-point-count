@@ -8,7 +8,7 @@
       "name": "DannyExperiments"
     }
   ],
-  "description": "A character sieve and exponent search for the fixed-cardinality option of the FrontierMath prescribed point-count problem. The same solver found two examples over different 81-bit prime fields with one prescribed order. The archive includes a paper, explicit point-order certificates, a timed replay harness, a partial Lean verification and the original local transcripts. Human review and official benchmark evaluation are outstanding.",
+  "description": "<p>We construct two elliptic curves over different 81-bit prime fields with exactly the same prescribed number of rational points, <strong>N = 1246400380200370128814080</strong>. The squarefree parts of the absolute complex multiplication discriminants have 73 and 75 bits. Both examples use the fixed-order option in Epoch AI's <a href=\"https://epoch.ai/frontiermath/open-problems/elliptic-curve-point-count\">Elliptic Curves with Prescribed Number of Points</a>. The solver chooses N in advance. The verifier supplies the prime.</p>\n<p>The factorization N = 135135 × 2⁶³ makes the search and the proof efficient. We parameterize curves by small fractions and use character tables to test for rational torsion before doing expensive point arithmetic. A group exponent test then discards most survivors by repeated Montgomery doubling.</p>\n<p>Each example comes with a short certificate. A point of exact order 2⁵⁹ on the first curve and a point of exact order 2⁶⁰ on the second force the respective group orders to be multiples of these powers of two. Each power exceeds the width of the Hasse interval. Since N is a multiple in that interval, it is the only possible point count.</p>\n<p>The same program found a qualifying curve on the fifth and fifteenth challenges of two local simulations, in 292 and 561 seconds respectively. Replaying the same inputs under SageMath 10.7 reproduced every returned curve and point count. The search is probabilistic. Its timing depends on the sampled primes and hardware. Official Epoch evaluation is pending.</p>\n<p>The archive includes the single-file solver, paper, integer certificates, transcripts and an interactive sieve illustration. Lean 4.30.0 checks modular arithmetic, doubling traces and uniqueness under the interval and divisibility hypotheses. The paper supplies the group-theoretic and primality arguments.</p>\n<p>DannyExperiments directed the investigation. OpenAI Codex developed the method, ran the experiments and prepared the manuscript and verification materials. Specialist peer review is pending.</p>\n<p><a href=\"https://github.com/DannyExperiments/prescribed-elliptic-curve-point-count/releases/tag/v1.0.0\">Release v1.0.0</a> · <a href=\"https://github.com/DannyExperiments/prescribed-elliptic-curve-point-count/tree/40980c08c1df3a29279b553a6d0b35cbe031c761\">Source commit 40980c08c1df3a29279b553a6d0b35cbe031c761</a></p>",
   "keywords": [
     "elliptic curves",
     "prescribed cardinality",
@@ -26,5 +26,6 @@
       "relation": "isSupplementTo",
       "resource_type": "software"
     }
-  ]
+  ],
+  "publication_date": "2026-12-12"
 }

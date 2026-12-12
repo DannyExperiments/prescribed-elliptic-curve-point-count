@@ -5,6 +5,21 @@ type: software
 authors:
   - name: DannyExperiments
 repository-code: "https://github.com/DannyExperiments/prescribed-elliptic-curve-point-count"
-abstract: "A fixed-cardinality search and two checkable examples over 81-bit prime fields."
+url: "https://zenodo.org/records/25110507"
+date-released: 2026-12-12
+commit: "40980c08c1df3a29279b553a6d0b35cbe031c761"
+abstract: >-
+  A character sieve and exponent test construct elliptic curves over two different
+  81-bit prime fields with the same prescribed order, 1246400380200370128814080.
+  Points of orders 2^59 and 2^60 certify those counts by Hasse’s bound.
+  The archive includes the solver, integer certificates, the paper, partial Lean
+  checks and two timed local simulations reproduced under SageMath 10.7.
+keywords:
+  - elliptic curves
+  - prescribed cardinality
+  - rational torsion
+  - finite fields
+  - FrontierMath
+  - Lean
 version: "1.0.0"
 doi: "10.5281/zenodo.25110507"
